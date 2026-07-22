@@ -1,0 +1,33 @@
+# Sensitive files
+leads.db
+proxies.txt
+.env
+
+# Output directory (scraped results)
+output/
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Docker
+.gradio/
+.gradio/*
+
+# Telegram tokens (if any)
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  leadflow:
+    build: .
+    container_name: leadflow
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./leads.db:/app/leads.db
+      - ./output:/app/output
+      - ./proxies.txt:/app/proxies.txt
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
