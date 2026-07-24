@@ -5,10 +5,10 @@ Telegram rate limit: ~30 msg/sec for bots. We send with delay to be safe.
 """
 import sys, os, json, time, urllib.request, sqlite3
 
-sys.path.insert(0, "/opt/leadflow")
-os.chdir("/opt/leadflow")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-DB_PATH = "/opt/leadflow/leads.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "leads.db")
 TELEGRAM_TOKEN = "8940154740:AAHVq3Ai_AshzJBM3v1O8R4E6rcb4CJQl_E"
 TELEGRAM_CHAT_ID = "8762957817"
 

@@ -467,7 +467,11 @@ if page == "🏠 Dashboard":
             stage = lead.get("stage", "new")
             src = lead.get("source", "") or ""
             tags_raw = lead.get("tags", "")
-            tags = [t.strip() for t in tags_raw.split(",") if t.strip()] if tags_raw else []
+            if isinstance(tags_raw, list):
+                tags = [t for t in tags_raw if t]
+            else:
+                tags = [t.strip() for t in tags_raw.split(",") if t.strip()] if tags_raw else []
+
 
             tag_html = ""
             for t in tags[:3]:

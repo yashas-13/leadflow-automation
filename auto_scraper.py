@@ -13,16 +13,16 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, "/opt/leadflow")
-os.chdir("/opt/leadflow")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 from lead_db import (
     add_lead, get_stats, get_conn, init_db
 )
 from phone_extractor import is_valid_mobile
 
-LOG_FILE = "/opt/leadflow/logs/auto_scraper.log"
-STATE_FILE = "/opt/leadflow/logs/scraper_state.json"
+LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "auto_scraper.log")
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "scraper_state.json")
 TELEGRAM_TOKEN = "8940154740:AAHVq3Ai_AshzJBM3v1O8R4E6rcb4CJQl_E"
 TELEGRAM_CHAT_ID = "8762957817"
 
@@ -37,7 +37,7 @@ CITIES_PER_RUN = 3  # Only scrape 3 cities per hourly cron run
 
 
 def log(msg):
-    os.makedirs("/opt/leadflow/logs", exist_ok=True)
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{ts}] {msg}"
     print(line)
@@ -115,7 +115,7 @@ def load_state():
 
 def save_state(state):
     """Save scraper rotation state."""
-    os.makedirs("/opt/leadflow/logs", exist_ok=True)
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
     with open(STATE_FILE, "w") as f:
         json.dump(state, f, indent=2)
 
